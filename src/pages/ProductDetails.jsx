@@ -22,7 +22,7 @@ const NOTE_STAGES = [
   { key: "القاعدة", field: "base", icon: Moon, hint: "من 3 ساعات لآخر اليوم", chip: "bg-ink-950 text-cream-50" },
 ];
 
-const TRUST = ["الدفع عند الاستلام", "معاينة قبل الدفع", "استبدال 7 أيام", "تغليف هدايا مجاني"];
+const TRUST = ["الدفع عند الاستلام", "معاينة قبل الدفع", "استبدال 7 أيام", "تسترين هدية مع الأوردر"];
 
 // النوتات مخزّنة نص واحد بفواصل «،» → بنفوّقها شيبس مستقلة
 const splitNotes = (t) =>
@@ -103,7 +103,9 @@ export default function ProductDetails() {
   const allNotes = [...splitNotes(notes.top), ...splitNotes(notes.heart), ...splitNotes(notes.base)];
   const level = intensityLevel(product.intensity);
   const hours = longevityHours(product.longevity);
-  const hasPrice = typeof product.price === "number";
+  const curPrice = (size && product.prices?.[size]) ?? product.price;
+  const curOld = (size && product.oldPrices?.[size]) ?? product.oldPrice;
+  const hasPrice = typeof curPrice === "number";
 
   // مواصفات عطرية — النص الجاف بقى بصر: أيقونات موسم، شيبس مناسبة، شرائط شدة وثبات
   const tiles = [
@@ -217,7 +219,7 @@ export default function ProductDetails() {
                       height={1280}
                       fetchPriority="high"
                       decoding="async"
-                      className="h-[380px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] md:h-[560px]"
+                      className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                     />
                   ) : (
                     <PerfumePlaceholder name={product.name} nameEn={product.nameEn} large className="h-[380px] md:h-[560px]" />
@@ -280,10 +282,10 @@ export default function ProductDetails() {
               <div className="mt-6 flex items-end gap-3">
                 {hasPrice ? (
                   <>
-                    <p className="text-4xl font-black">{product.price.toLocaleString("ar-EG")} ج</p>
-                    {product.oldPrice && (
+                    <p className="text-4xl font-black">{curPrice.toLocaleString("ar-EG")} ج</p>
+                    {curOld && (
                       <p className="pb-1 text-lg font-bold text-cream-100/50 line-through">
-                        {product.oldPrice.toLocaleString("ar-EG")} ج
+                        {curOld.toLocaleString("ar-EG")} ج
                       </p>
                     )}
                   </>

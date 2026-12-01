@@ -34,7 +34,7 @@ export default function Footer() {
             <h3 className="font-extrabold text-cream-50">مساعدة</h3>
             <ul className="mt-4 flex flex-col gap-2 text-sm font-semibold text-cream-200/80">
               <li><Link to="/contact" className="hover:text-cream-50">تواصل معانا</Link></li>
-              <li><span>الشحن: 1-4 أيام</span></li>
+              <li><span>الشحن: الإسماعيلية 24 ساعة · المحافظات 2-4 أيام</span></li>
               <li><span>الدفع عند الاستلام</span></li>
               <li><span>استبدال خلال 7 أيام</span></li>
             </ul>

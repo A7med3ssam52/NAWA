@@ -27,7 +27,7 @@ export default function Collections() {
                 height={1280}
                 loading="lazy"
                 decoding="async"
-                className="h-96 w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                className="aspect-[4/5] w-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
               />
               <div className={`absolute inset-0 bg-gradient-to-t ${c.tint} via-ink-950/20 to-transparent`} />
               <div className="absolute inset-x-0 bottom-0 p-6 text-cream-50">

@@ -61,14 +61,14 @@ export default function ProductCard({ p, index = 0, featured = false }) {
               src={imgSrc}
               alt={p.name}
               loading="lazy"
-              className={`w-full object-cover transition-transform duration-700 group-hover:scale-110 ${featured ? "h-72 sm:absolute sm:inset-0 sm:h-full" : "h-64"}`}
+              className={`w-full object-cover transition-transform duration-700 group-hover:scale-110 ${featured ? "aspect-square sm:absolute sm:inset-0 sm:aspect-auto sm:h-full" : "aspect-square"}`}
             />
           ) : (
             <PerfumePlaceholder
               name={p.name}
               nameEn={p.nameEn}
               large={featured}
-              className={featured ? "h-72" : "h-64"}
+              className={featured ? "aspect-square" : "aspect-square"}
             />
           )}
         </Link>
@@ -195,13 +195,19 @@ export default function ProductCard({ p, index = 0, featured = false }) {
         <div className="mt-auto flex items-end justify-between gap-2 pt-4">
           <div className="min-w-0">
             {hasPrice ? (
-              <p className="text-2xl font-black text-ink-950">{p.price.toLocaleString("ar-EG")} ج</p>
+              <p className="text-2xl font-black text-ink-950">
+                {p.prices ? <span className="text-sm font-bold text-ink-500">من </span> : null}
+                {p.price.toLocaleString("ar-EG")} ج
+              </p>
             ) : (
               <p className="text-lg font-black text-ink-950">السعر عند الطلب</p>
             )}
             {p.oldPrice && (
               <p className="text-sm font-bold text-ink-400 line-through">{p.oldPrice.toLocaleString("ar-EG")} ج</p>
             )}
+            {p.prices?.["100 مل"] ? (
+              <p className="text-xs font-bold text-ink-500">100 مل بـ {p.prices["100 مل"].toLocaleString("ar-EG")} ج</p>
+            ) : null}
           </div>
         </div>
 

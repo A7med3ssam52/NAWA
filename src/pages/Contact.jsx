@@ -37,7 +37,7 @@ export default function Contact() {
               <li className="flex items-center gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cream-50/10 text-cream-50"><MessageCircle size={18} strokeWidth={2} /></span> واتساب: <span dir="ltr">{STORE.whatsapp}</span></li>
               <li className="flex items-center gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cream-50/10 text-cream-50"><MapPin size={18} strokeWidth={2} /></span> {STORE.city}</li>
               <li className="flex items-center gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cream-50/10 text-cream-50"><Clock size={18} strokeWidth={2} /></span> {STORE.hours}</li>
-              <li className="flex items-center gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cream-50/10 text-cream-50"><Truck size={18} strokeWidth={2} /></span> شحن لكل المحافظات 1-4 أيام</li>
+              <li className="flex items-center gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cream-50/10 text-cream-50"><Truck size={18} strokeWidth={2} /></span> شحن: الإسماعيلية خلال 24 ساعة، والمحافظات من يومين لـ 4 أيام</li>
             </ul>
             <div className="mt-8 rounded-3xl border border-cream-50/20 bg-cream-50/10 p-5 text-sm leading-relaxed text-cream-200/85">
               لو محتار تختار عطر — ابعتلنا: بتحب الشرقي التقيل ولا الخفيف؟ للاستخدام اليومي ولا المناسبات؟ وهنرشحلك الأنسب لذوقك وميزانيتك.
