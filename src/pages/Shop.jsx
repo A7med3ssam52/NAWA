@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Crown, Droplets, Flame, Grape, RotateCcw, Search, SearchX, SlidersHorizontal } from "lucide-react";
 import CatalogBanner from "../components/CatalogBanner";
+import Offers from "../components/Offers";
 import CountUp from "../components/CountUp";
 import ProductCard from "../components/ProductCard";
 import { CATEGORIES, FAMILY_KEYWORDS, MOODS, PRODUCTS, SEASONS } from "../data/products";
@@ -336,7 +337,7 @@ export default function Shop() {
                   className="group flex items-center gap-3 rounded-2xl border border-ink-950/10 bg-cream-100 p-3 text-right transition-all hover:border-ink-950 hover:shadow-lg"
                 >
                   {p.image ? (
-                    <img src={p.image} alt="" loading="lazy" className="h-16 w-14 shrink-0 rounded-xl object-cover" />
+                    <img src={p.image} alt="" loading="lazy" className="h-16 w-16 shrink-0 rounded-xl object-cover" />
                   ) : (
                     <span className="grid h-16 w-14 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-cream-200 via-cream-100 to-cream-200 text-ink-400">
                       <SearchX size={18} strokeWidth={1.8} />
@@ -368,6 +369,7 @@ export default function Shop() {
           </motion.div>
         )}
       </div>
+      <Offers />
     </div>
   );
 }

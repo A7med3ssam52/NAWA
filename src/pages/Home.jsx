@@ -6,6 +6,7 @@ import SectionHeading from "../components/SectionHeading";
 import ProductCard from "../components/ProductCard";
 import Collections from "../components/Collections";
 import Story from "../components/Story";
+import Offers from "../components/Offers";
 import Reviews from "../components/Reviews";
 import FAQ from "../components/FAQ";
 import Reveal from "../components/Reveal";
@@ -59,6 +60,7 @@ export default function Home() {
       </section>
 
       <Collections />
+      <Offers />
       <Story />
 
       <section className="mx-auto max-w-7xl px-4 py-16 md:px-8">

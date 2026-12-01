@@ -42,7 +42,7 @@ export function CartProvider({ children }) {
           image: product.image,
           size: size || product.size || null,
           qty,
-          price: product.price ?? null,
+          price: (size && product.prices?.[size]) ?? product.price ?? null,
         },
       ];
     });

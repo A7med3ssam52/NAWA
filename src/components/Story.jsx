@@ -5,9 +5,9 @@ import { generalLink } from "../config/store";
 
 const feats = [
   { Icon: Leaf, t: "مكونات طبيعية", d: "زيوت عطرية مركزة من فرنسا والهند وكمبوديا" },
-  { Icon: Timer, t: "ثبات 12 ساعة", d: "تركيز أو دو برفان عالٍ يثبت على الملابس لأيام" },
+  { Icon: Timer, t: "ثبات 12 ساعة", d: "تركيز Extrait de Parfum يثبت على الملابس ويدوم طويلاً" },
   { Icon: Truck, t: "توصيل سريع", d: "شحن لكل المحافظات + معاينة قبل الدفع" },
-  { Icon: Gift, t: "تغليف هدايا مجاني", d: "علبة فاخرة مع كارت إهداء حسب طلبك" },
+  { Icon: Gift, t: "تسترين هدية", d: "مع كل أوردر تستر من نفس العطر وتستر من عطر تاني" },
 ];
 
 export default function Story() {
@@ -16,24 +16,7 @@ export default function Story() {
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute top-0 left-1/3 h-80 w-80 rounded-full bg-cream-50/10 blur-[110px]" />
       </div>
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 md:grid-cols-2 md:px-8">
-        <Reveal>
-          <div className="relative">
-            <img
-              src="/brand/story-oud.jpg"
-              alt="مواد أولية عند نوى — زجاجة Extrait de Parfum وسط خشب العود وراتنج العنبر"
-              width={720}
-              height={1280}
-              className="h-[440px] w-full rounded-[2.5rem] border border-cream-100/20 object-cover object-[50%_58%] shadow-2xl"
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="absolute -bottom-6 right-6 left-6 rounded-3xl border border-ink-950/10 bg-cream-50 p-5 text-ink-950 shadow-xl">
-              <p className="font-display text-xl font-bold">«العطر مش رفاهية.. العطر ذاكرة»</p>
-              <p className="mt-1 text-sm font-bold text-ink-500">— مؤسس دار NAWA</p>
-            </div>
-          </div>
-        </Reveal>
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 md:px-8">
         <div>
           <SectionHeading
             light

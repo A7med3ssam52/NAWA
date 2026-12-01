@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, MessageCircle } from "lucide-react";
@@ -41,6 +42,12 @@ export default function Navbar() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  // القائمة بتتفتح فوق الصفحة كلها: بنقفل سكرول الصفحة ونخفي زرار الواتساب العايم وهي مفتوحة
+  useEffect(() => {
+    document.body.classList.toggle("menu-open", open);
+    return () => document.body.classList.remove("menu-open");
   }, [open]);
 
   return (
@@ -109,6 +116,7 @@ export default function Navbar() {
       </div>
       </div>
 
+      {createPortal(
       <AnimatePresence>
         {open && (
           <motion.div
@@ -120,7 +128,7 @@ export default function Navbar() {
             onClick={(e) => {
               if (e.target === e.currentTarget) setOpen(false);
             }}
-            className="grain fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink-950 px-6 pt-24 pb-10 md:hidden"
+            className="grain fixed inset-0 z-[45] flex h-dvh flex-col overflow-y-auto bg-ink-950 px-6 pt-24 pb-10 md:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="القائمة"
@@ -178,7 +186,9 @@ export default function Navbar() {
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body
+      )}
     </header>
   );
 }

@@ -21,7 +21,7 @@ export const CATEGORY_THEME = {
 // الأحجام المتاحة — 50 و100 فقط (أُلغي 10 مل) بقرار صاحب المتجر + الصور
 export const SIZES = ["50 مل", "100 مل"];
 
-export const PRODUCTS = [
+const RAW_PRODUCTS = [
   {
     id: "naseem",
     name: "نسيم",
@@ -686,7 +686,7 @@ export const PRODUCTS = [
 ];
 
 // مجموعات حسب الفئة — العدد محسوب من PRODUCTS تلقائياً
-const catCount = (cat) => `${PRODUCTS.filter((p) => p.category === cat).length} عطور`;
+const catCount = (cat) => `${RAW_PRODUCTS.filter((p) => p.category === cat).length} عطور`;
 
 export const COLLECTIONS = [
   {
@@ -727,10 +727,10 @@ export const REVIEWS = [
 
 export const FAQS = [
   { q: "إزاي أطلب؟", a: "اختار العطر اللي يعجبك ودوس زرار «اطلب واتساب» — هتتفتحلك محادثة جاهزة فيها اسم العطر، ابعتها وهنأكد معاك السعر والشحن." },
-  { q: "الشحن بياخد قد إيه؟", a: "القاهرة والجيزة خلال 1-2 يوم، وباقي المحافظات 2-4 أيام. الشحن مجاني للطلبات فوق 1500 جنيه." },
-  { q: "العطور أصلية وثابتة؟", a: "أيوه، كل عطور NAWA تركيز أو دو برفان عالي وثبات من 8 لـ 12 ساعة حسب نوع العطر. ولو معجبكش الثبات بنبدلهولك خلال 7 أيام." },
+  { q: "الشحن بياخد قد إيه؟", a: "في الإسماعيلية خلال 24 ساعة، وباقي المحافظات من يومين لـ 4 أيام." },
+  { q: "العطور أصلية وثابتة؟", a: "أيوه، كل عطور NAWA بتركيز Extrait de Parfum وثبات من 8 لـ 12 ساعة حسب نوع العطر. ولو معجبكش الثبات بنبدلهولك خلال 7 أيام." },
   { q: "فيه معاينة قبل الاستلام؟", a: "أكيد، تقدر تفتح الأوردر وتعاينه مع المندوب قبل الدفع. الدفع كاش أو انستاباي عند الاستلام." },
-  { q: "عايز هدية — فيه تغليف؟", a: "عندنا تغليف هدايا فاخر مجاني، اكتب في رسالة الواتساب إنه هدية وهنجهزهولك مع كارت إهداء." },
+  { q: "فيه تستر مع الأوردر؟", a: "أيوه، كل أوردر بيجي معاه تسترين هدية: تستر من نفس العطر اللي طلبته، وتستر من عطر تاني." },
 ];
 
 // ===== فلاتر «اختار مزاجك» =====
@@ -777,3 +777,41 @@ export const SEASONS = ["الربيع", "الصيف", "الخريف", "الشت�
 export const FAMILY_KEYWORDS = [
   "حمضي", "بحري", "استوائي", "أروماتي", "فواكهي", "خشبي", "زهري", "شرقي", "جورماند", "مسكي", "أورينتال",
 ];
+
+
+// ===== الأسعار والعروض (من ملفات صاحب المتجر — بالجنيه المصري) =====
+const EXCLUSIVE_IDS = ["dahab", "naseem", "alsaed", "lail", "amiral"];
+const TIER_ESSENTIAL = { prices: { "50 مل": 350, "100 مل": 550 }, oldPrices: { "50 مل": 400, "100 مل": 600 } };
+const TIER_EXCLUSIVE = { prices: { "50 مل": 400, "100 مل": 600 }, oldPrices: { "50 مل": 450, "100 مل": 675 } };
+
+function withPricing(p) {
+  if (!p.sizes || !p.sizes.length || p.id === "men" || p.id === "women" || p.id === "unisex") return p;
+  const exclusive = EXCLUSIVE_IDS.includes(p.id);
+  const tier = exclusive ? TIER_EXCLUSIVE : TIER_ESSENTIAL;
+  const prices = { ...tier.prices };
+  const oldPrices = { ...tier.oldPrices };
+  if (p.id === "naseem") prices["100 مل"] = 625; // نسيم 100 مل بـ 625
+  return { ...p, tier: exclusive ? "exclusive" : "essential", prices, oldPrices, price: prices["50 مل"], oldPrice: oldPrices["50 مل"] };
+}
+
+export const PRODUCTS = RAW_PRODUCTS.map(withPricing);
+
+// عروض الكمية: [الوصف، السعر الجديد، السعر القديم]
+export const OFFERS = {
+  essential: {
+    title: "عروض Essential و Signature",
+    rows: [
+      { label: "عطرين · 50 مل", now: 600, was: 700 },
+      { label: "3 عطور · 50 مل", now: 850, was: 1050 },
+      { label: "عطرين · 100 مل", now: 950, was: 1100 },
+    ],
+  },
+  exclusive: {
+    title: "عروض Exclusive",
+    rows: [
+      { label: "عطرين · 50 مل", now: 750, was: 800 },
+      { label: "3 عطور · 50 مل", now: 1050, was: 1200 },
+      { label: "عطرين · 100 مل", now: 1150, was: 1200 },
+    ],
+  },
+};
