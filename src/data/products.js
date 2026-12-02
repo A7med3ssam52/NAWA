@@ -797,21 +797,38 @@ function withPricing(p) {
 export const PRODUCTS = RAW_PRODUCTS.map(withPricing);
 
 // عروض الكمية: [الوصف، السعر الجديد، السعر القديم]
-export const OFFERS = {
-  essential: {
-    title: "عروض Essential و Signature",
+export const OFFERS = [
+  {
+    id: "e50", size: "50 مل", tier: "Essential · Signature", tagline: "كلما زدت وفرت أكثر",
     rows: [
-      { label: "عطرين · 50 مل", now: 600, was: 700 },
-      { label: "3 عطور · 50 مل", now: 850, was: 1050 },
-      { label: "عطرين · 100 مل", now: 950, was: 1100 },
+      { label: "عطر واحد", now: 350 },
+      { label: "عطرين", now: 600, was: 700, save: 100 },
+      { label: "3 عطور", now: 850, was: 1050, save: 200, best: true },
     ],
   },
-  exclusive: {
-    title: "عروض Exclusive",
+  {
+    id: "x50", size: "50 مل", tier: "Exclusive", tagline: "تشكيلتنا الأفخم بسعر أقرب",
+    names: "السائد · أميرال · نسيم · ليل · دهب",
     rows: [
-      { label: "عطرين · 50 مل", now: 750, was: 800 },
-      { label: "3 عطور · 50 مل", now: 1050, was: 1200 },
-      { label: "عطرين · 100 مل", now: 1150, was: 1200 },
+      { label: "عطر واحد", now: 400 },
+      { label: "عطرين", now: 750, was: 800, save: 50 },
+      { label: "3 عطور", now: 1050, was: 1200, save: 150, best: true },
     ],
   },
-};
+  {
+    id: "e100", size: "100 مل", tier: "Essential · Signature", tagline: "كلما زدت وفرت أكثر",
+    rows: [
+      { label: "عطر واحد", now: 550 },
+      { label: "عطرين", now: 950, was: 1100, save: 150, best: true },
+    ],
+  },
+  {
+    id: "x100", size: "100 مل", tier: "Exclusive", tagline: "تشكيلتنا الأفخم بسعر أقرب",
+    names: "السائد · أميرال · ليل · دهب",
+    note: "نسيم 100 مل بـ 625 ج للعطر الواحد",
+    rows: [
+      { label: "عطر واحد", now: 600 },
+      { label: "عطرين", now: 1150, was: 1200, save: 50, best: true },
+    ],
+  },
+];
