@@ -136,7 +136,11 @@ export default function OffersPopup({ ready }) {
                   <div className={`mt-1 text-2xl font-black ${r.best ? "text-cream-50" : "text-ink-950"}`}>
                     {fmt(r.now)} <span className="text-xs font-extrabold opacity-70">ج</span>
                   </div>
-                  <div className={`h-4 text-xs font-bold line-through ${r.best ? "text-cream-100/60" : "text-ink-400"}`}>
+                  <div
+                    className={`h-4 text-xs font-bold ${r.was ? "line-through" : ""} ${
+                      r.best ? "text-cream-100/60" : "text-ink-400"
+                    }`}
+                  >
                     {r.was ? `${fmt(r.was)} ج` : "\u00A0"}
                   </div>
                   {r.save ? (
