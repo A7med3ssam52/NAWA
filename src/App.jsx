@@ -8,6 +8,7 @@ import Preloader from "./components/Preloader";
 import Footer from "./components/Footer";
 import WhatsAppFloat from "./components/WhatsAppFloat";
 import MobileTabBar from "./components/MobileTabBar";
+import OffersPopup from "./components/OffersPopup";
 import Home from "./pages/Home";
 import Shop from "./pages/Shop";
 import ProductDetails from "./pages/ProductDetails";
@@ -61,6 +62,8 @@ export default function App() {
         <Footer />
         <WhatsAppFloat />
         <MobileTabBar />
+        {/* بوب أب العروض — مرة واحدة لكل زائر */}
+        <OffersPopup ready={!loading} />
       </div>
       </CartProvider>
       {loading && <Preloader onComplete={() => setLoading(false)} />}
