@@ -4,7 +4,7 @@ import { Gift, Truck, X } from "lucide-react";
 import { OFFERS } from "../data/products";
 import { whatsappLink } from "../config/store";
 
-// بوب أب العروض — بيظهر مرة واحدة لكل زائر (بيتخزن في المتصفح)، ويقفل بـ X أو بالضغط برة أو بـ Esc
+// بوب أب العروض — بيظهر مرة واحدة لكل زائر (بيتخزن في جلسة المتصفح)، ويقفل بـ X أو بالضغط برة أو بـ Esc
 const SEEN_KEY = "nawa-offers-popup-seen-v1";
 const OPEN_DELAY = 450;
 
@@ -14,7 +14,7 @@ const bestRow = offer.rows.find((r) => r.best) ?? offer.rows[offer.rows.length -
 
 function hasSeen() {
   try {
-    return window.localStorage.getItem(SEEN_KEY) === "1";
+    return window.sessionStorage.getItem(SEEN_KEY) === "1";
   } catch {
     return false;
   }
@@ -22,7 +22,7 @@ function hasSeen() {
 
 function markSeen() {
   try {
-    window.localStorage.setItem(SEEN_KEY, "1");
+    window.sessionStorage.setItem(SEEN_KEY, "1");
   } catch {
     /* المتصفح ممكن يمنع التخزين — البوب اب يظهر عادي بعدها */
   }
@@ -43,6 +43,7 @@ export default function OffersPopup({ ready }) {
     if (!ready || hasSeen()) return;
     const t = setTimeout(() => {
       lastFocus.current = document.activeElement;
+      markSeen();
       setOpen(true);
     }, OPEN_DELAY);
     return () => clearTimeout(t);
