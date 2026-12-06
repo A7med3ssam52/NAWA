@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Crown, Star, MessageCircle, ArrowLeft } from "lucide-react";
+import { Crown, MessageCircle, ArrowLeft } from "lucide-react";
 import { STORE, generalLink } from "../config/store";
 import { PRODUCTS } from "../data/products";
 
@@ -70,23 +70,6 @@ export default function Hero() {
             </a>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="mt-10 flex items-center gap-8"
-          >
-            {[
-              ["+2500", "عميل سعيد"],
-              ["4.9", "متوسط التقييم"],
-              ["12h", "ثبات العطر"],
-            ].map(([n, l]) => (
-              <div key={l}>
-                <p className="font-display text-2xl font-bold text-cream-50 md:text-3xl">{n}</p>
-                <p className="text-sm text-cream-200/70">{l}</p>
-              </div>
-            ))}
-          </motion.div>
         </div>
 
         {/* صورة البطل */}
@@ -120,13 +103,6 @@ export default function Hero() {
             </Link>
           </div>
 
-          <div className="absolute -left-3 bottom-8 rounded-2xl border border-cream-100/15 bg-cream-50/95 px-4 py-3 shadow-xl backdrop-blur md:-left-8">
-            <p className="flex items-center gap-1.5 text-xs font-bold text-ink-500">
-              <Star size={13} strokeWidth={0} fill="currentColor" className="text-ink-950" />
-              4.9 من 800+ تقييم
-            </p>
-            <p className="text-sm font-extrabold text-ink-950">ثبات مضمون أو الاستبدال</p>
-          </div>
         </motion.div>
       </div>
     </section>

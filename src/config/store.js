@@ -6,7 +6,7 @@ export const STORE = {
   instagram: "#",
   tiktok: "#",
   facebook: "#",
-  city: "القاهرة، مصر",
+  city: "الإسماعيلية، مصر",
   hours: "يومياً من 10ص إلى 11م",
 };
 

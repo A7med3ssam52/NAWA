@@ -36,7 +36,6 @@ export default function Footer() {
               <li><Link to="/contact" className="hover:text-cream-50">تواصل معانا</Link></li>
               <li><span>الشحن: الإسماعيلية 24 ساعة · المحافظات 2-4 أيام</span></li>
               <li><span>الدفع عند الاستلام</span></li>
-              <li><span>استبدال خلال 7 أيام</span></li>
             </ul>
           </div>
 
