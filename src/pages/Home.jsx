@@ -7,7 +7,6 @@ import ProductCard from "../components/ProductCard";
 import Collections from "../components/Collections";
 import Story from "../components/Story";
 import Offers from "../components/Offers";
-import Reviews from "../components/Reviews";
 import FAQ from "../components/FAQ";
 import Reveal from "../components/Reveal";
 import { PRODUCTS } from "../data/products";
@@ -27,7 +26,7 @@ export default function Home() {
   useEffect(() => {
     setMeta({
       title: "عطور تُشبهك",
-      description: "عطور NAWA شرقية وفرنسية بتركيز Extrait de Parfum وثبات يدوم 8-12 ساعة — اطلب عبر واتساب مع توصيل لكل المحافظات.",
+      description: "عطور NAWA شرقية وفرنسية بتركيز Extrait de Parfum وثبات يدوم — اطلب عبر واتساب مع توصيل لكل المحافظات.",
       path: "/",
       image: "/products/Naseem_50ml.png",
     });
@@ -100,7 +99,6 @@ export default function Home() {
         </div>
       </section>
 
-      <Reviews />
       <FAQ />
     </>
   );
