@@ -4,7 +4,7 @@ import Reveal from "./Reveal";
 import { generalLink } from "../config/store";
 
 const feats = [
-  { Icon: Leaf, t: "مكونات طبيعية", d: "زيوت عطرية مركزة من فرنسا والهند وكمبوديا" },
+  { Icon: Leaf, t: "زيوت عطرية مركزة", d: "نوتات عود ومسك وورد وحمضيات في كل تركيبة" },
   { Icon: Timer, t: "ثبات يدوم", d: "تركيز Extrait de Parfum يثبت على الملابس ويدوم طويلاً" },
   { Icon: Truck, t: "توصيل سريع", d: "شحن لكل المحافظات + معاينة قبل الدفع" },
   { Icon: Gift, t: "تسترين هدية", d: "مع كل أوردر تستر من نفس العطر وتستر من عطر تاني" },
@@ -26,9 +26,8 @@ export default function Story() {
           <Reveal delay={0.1}>
             <p className="text-base leading-loose text-cream-200/85 md:text-lg">
               بدأنا NAWA من شغف واحد: ليه العطر الفخم لازم يبقى غالي أوي أو ثابت
-              ضعيف؟ جمعنا خبراء عطور عرب وفرنسيين، واخترنا أجود أنواع العود
-              والمسك والورد — عشان نقدملك عطر ينافس البراندات العالمية بسعر
-              عادل وخدمة تليق بيك.
+              ضعيف؟ اخترنا نوتات العود والمسك والورد، وبتركيز Extrait de Parfum
+              عالي — عشان تاخد عطر بثبات حقيقي بسعر عادل وخدمة تليق بيك.
             </p>
           </Reveal>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
