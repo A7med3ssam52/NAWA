@@ -50,9 +50,15 @@ export default function ChatWidgetC({ open, setOpen }) {
   useEffect(() => {
     if (!lastAssistant || lastAssistant.streaming || !lastAssistant.content) return;
     if (handledRef.current === lastAssistant.id) return;
-    const slug = extractOpenSlug(lastAssistant.content);
+    const asked = wantsToOpen(lastUser?.content || "");
+    let slug = extractOpenSlug(lastAssistant.content);
+    // لو الموديل نسي العلامة أو كتبها غلط، والزائر طلب يفتح صفحة، وفيه عطر واحد مذكور — بنفتحه
+    if (!slug && asked) {
+      const named = productsInText(cleanAssistantText(lastAssistant.content), 2);
+      if (named.length === 1) slug = named[0].id;
+    }
     if (!slug) return;
-    if (!wantsToOpen(lastUser?.content || "")) return;
+    if (!asked) return;
     handledRef.current = lastAssistant.id;
     navigate(productPath({ id: slug }));
     setOpen(false);

@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { MessageCircle, Sparkles, X, ArrowUp } from "lucide-react";
 import { useNawaChat } from "./useNawaChat";
+import { cleanAssistantText } from "../../utils/chatSuggest";
 
 const QUICK = ["محتار تختار؟", "بكام العطور؟", "الشحن بياخد قد إيه؟"];
 
@@ -78,7 +79,7 @@ export default function ChatWidgetA({ open, setOpen }) {
                           : "max-w-[88%] rounded-2xl rounded-br-md border border-ink-950/8 bg-cream-100 px-4 py-2.5 text-[13px] leading-relaxed whitespace-pre-line text-ink-800"
                       }
                     >
-                      {m.content || (m.streaming ? "…" : "")}
+                      {cleanAssistantText(m.content) || (m.streaming ? "…" : "")}
                     </div>
                   </div>
                 )
