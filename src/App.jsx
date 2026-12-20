@@ -7,6 +7,7 @@ import Navbar from "./components/Navbar";
 import Preloader from "./components/Preloader";
 import Footer from "./components/Footer";
 import WhatsAppFloat from "./components/WhatsAppFloat";
+import ChatWidget from "./components/chat";
 import MobileTabBar from "./components/MobileTabBar";
 import OffersPopup from "./components/OffersPopup";
 import Home from "./pages/Home";
@@ -61,6 +62,8 @@ export default function App() {
         </main>
         <Footer />
         <WhatsAppFloat />
+        {/* مساعد نوى الذكي */}
+        <ChatWidget />
         <MobileTabBar />
         {/* بوب أب العروض — مرة واحدة لكل زائر */}
         <OffersPopup ready={!loading} />
